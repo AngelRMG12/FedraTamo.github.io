@@ -265,7 +265,9 @@ function showEnding() {
   setBackground(bg);
   playBgm(key);
   speakerEl.textContent = title;
-  bubbleEl.textContent = text;
+  // Dedicatoria formateada al final de todos los finales
+  const dedication = '<strong>Fedra</strong>, eres una mujer brillante y talentosa. Lo mínimo que puedo hacer es amarte. Te amo ❤';
+  bubbleEl.innerHTML = text + '<div class="dedication">' + dedication + '</div>';
 }
 
 function shareStory() {

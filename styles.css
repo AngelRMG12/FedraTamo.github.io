@@ -507,6 +507,18 @@ main.viewport {
   color: #391026;
 }
 
+.dedication {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(255,230,240,0.9), rgba(255,210,230,0.9));
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  color: #6a0f3a;
+  font-style: italic;
+}
+
 .hud-meter {
   display: flex;
   align-items: center;
