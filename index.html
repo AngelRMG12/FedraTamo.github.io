@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fedra — Nuestra historia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-layers" aria-hidden="true">
+    <img class="bg-image bg-back" src="img/scene_couple_night.png" alt="">
+    <img class="bg-image bg-front" src="img/scene_couple_cafe.png" alt="">
+    <div class="bg-overlay"></div>
+  </div>
+
+  <div class="frame">
+    <header class="hud">
+      <div class="hud-brand">
+        <span class="logo">Fedra &amp; Ángel</span>
+        <span class="tagline">Recuerdos jugables · Regalo interactivo</span>
+      </div>
+      <nav class="hud-nav" aria-label="Menú principal">
+        <button class="hud-btn active" type="button" data-screen="home">Menú</button>
+        <button class="hud-btn" type="button" data-screen="campaign">Campaña</button>
+        <button class="hud-btn" type="button" data-screen="collaborators">Colaboradores</button>
+        <button class="hud-btn" type="button" data-screen="credits">Créditos</button>
+        <button class="hud-btn" type="button" data-screen="gallery">Galería</button>
+      </nav>
+    </header>
+
+    <main class="viewport" data-screen="home">
+      <section id="screen-home" class="screen active">
+        <div class="home-copy">
+          <h1>Tu regalo secreto: una cita que vive dentro del juego</h1>
+          <p>Este es nuestro menú principal. Desde aquí puedes iniciar la campaña romántica, explorar quién nos ayudó, ver las escenas ilustradas y preparar la banda sonora que acompaña cada momento. Todo está hecho para ti, con cariño.</p>
+          <div class="menu-options">
+            <button class="menu-option" type="button" data-screen="campaign">
+              <span class="label">
+                Iniciar campaña
+                <span class="small">Capítulo jugable</span>
+              </span>
+              ▸
+            </button>
+            <button class="menu-option" type="button" data-screen="collaborators">
+              <span class="label">
+                Colaboradores
+                <span class="small">Roles y aliados</span>
+              </span>
+              ▸
+            </button>
+            <button class="menu-option" type="button" data-screen="credits">
+              <span class="label">
+                Créditos
+                <span class="small">Agradecimientos</span>
+              </span>
+              ▸
+            </button>
+            <button class="menu-option" type="button" data-screen="gallery">
+              <span class="label">
+                Galería
+                <span class="small">Momentos favoritos</span>
+              </span>
+              ▸
+            </button>
+            
+          </div>
+        </div>
+        <div class="home-art" aria-hidden="true">
+          <img src="img/scene_couple_hug.png" alt="">
+          <div class="badge">“Cada escena es un recuerdo que quiero vivir contigo.”</div>
+        </div>
+      </section>
+
+      <section id="screen-campaign" class="screen">
+        <div class="screen-header">
+          <h2>Campaña principal</h2>
+          <p>Avanza con el botón <strong>Continuar ▸</strong>, escoge las respuestas y vigila el medidor de afecto. Al final de este capítulo aparecerá uno de los finales especiales pensados para ti.</p>
+        </div>
+        <div class="story-wrap">
+          <aside class="story-info">
+            <div class="card">
+              <h3>Cómo se juega</h3>
+              <p>Lee cada diálogo y sigue tu intuición en las elecciones. Tus decisiones cambian la vibra de la noche.</p>
+            </div>
+            <div class="card">
+              <h3>Consejo</h3>
+              <p>Si quieres reiniciar desde el principio, toca “Volver a jugar” cuando aparezca un final.</p>
+            </div>
+            <div class="card">
+              <h3>Modo regalo</h3>
+              <p>Esta demo luce mejor en pantalla completa y con música suave de fondo. Disfruta el momento.</p>
+            </div>
+          </aside>
+          <div class="story-shell" aria-live="polite">
+            <div class="story-scene">
+              <div id="storyBg" class="story-bg"></div>
+              <div class="portrait-slot left">
+                <img id="portraitLeft" class="character-portrait dim" src="img/angel_neutral.png" alt="Ángel">
+              </div>
+              <div class="portrait-slot right">
+                <img id="portraitRight" class="character-portrait" src="img/fedra_smile.png" alt="Fedra">
+              </div>
+              <div id="dialogueCard" class="dialogue-card">
+                <div class="dialogue-header">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <img id="avatarImg" src="" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;display:none;border:1px solid rgba(255,165,210,0.6);box-shadow:0 6px 16px rgba(0,0,0,0.25)" />
+                    <div>
+                      <div id="speaker" class="speaker">Fedra</div>
+                      <div id="bubble" class="bubble">Toqué para avanzar…</div>
+                    </div>
+                  </div>
+                  <div class="hud-meter">
+                    <span>Afecto:</span>
+                    <span id="affectionValue">0</span>
+                  </div>
+                </div>
+                <div id="choices" class="choices" role="group" aria-label="Opciones de respuesta"></div>
+                <div class="dialogue-actions">
+                  <button id="skipBtn" type="button">Saltar final</button>
+                  <button id="nextBtn" type="button">Continuar ▸</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-collaborators" class="screen">
+        <div class="screen-header">
+          <h2>Equipo aliado</h2>
+          <p>Si quisiéramos seguir creciendo este regalo hasta un juego completo, estas serían las manos ideales para acompañarnos.</p>
+        </div>
+        <div class="panel-cards">
+          <article class="panel-card">
+            <h3>Dirección narrativa</h3>
+            <p>Guía el arco emocional, los giros suaves y la progresión del afecto para mantener la magia en cada cita.</p>
+          </article>
+          <article class="panel-card">
+            <h3>Arte e ilustración</h3>
+            <p>Amplía el set de escenas, cambios de vestuario y expresiones sinceras que encienden la historia.</p>
+          </article>
+          <article class="panel-card">
+            <h3>Diseño de sonido</h3>
+            <p>Compone pistas dinámicas: menú, citas, tensión, finales. Cada canción responde a nuestras decisiones.</p>
+          </article>
+          <article class="panel-card">
+            <h3>Frontend &amp; UX</h3>
+            <p>Cuida las animaciones, accesibilidad y empaquetado web para que el regalo funcione en cualquier dispositivo.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screen-credits" class="screen">
+        <div class="screen-header">
+          <h2>Créditos del corazón</h2>
+          <p>Porque un regalo así se construye con gratitud. Aquí dejamos la constelación de nombres que lo hicieron posible.</p>
+        </div>
+        <div class="panel-cards">
+          <article class="panel-card">
+            <h3>Historia</h3>
+            <strong>Ángel Rosario</strong>
+            <p>Concepto original, guion y cada confesión escrita pensando en ti.</p>
+          </article>
+          <article class="panel-card">
+            <h3>Ilustración</h3>
+            <strong>Fedra Art Studio</strong>
+            <p>Expresiones, colores y escenas que hacen brillar el manhwa de nuestra vida.</p>
+          </article>
+          <article class="panel-card">
+            <h3>Música</h3>
+            <strong>Studio Suno</strong>
+            <p>Ambientaciones diseñadas para seguir el pulso de nuestras emociones.</p>
+          </article>
+          <article class="panel-card">
+            <h3>Desarrollo</h3>
+            <strong>Equipo Visual Novel</strong>
+            <p>Programación, interacciones y empaquetado para que este regalo cobre vida.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screen-gallery" class="screen">
+        <div class="screen-header">
+          <h2>Galería de recuerdos</h2>
+          <p>Estos son los momentos que ya podemos revivir. Cada imagen está lista para usarse en el juego o compartirla como adelanto.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure>
+            <img src="img/scene_couple_cafe.png" alt="Café con lluvia al fondo">
+            <figcaption>Café con lluvia suave</figcaption>
+          </figure>
+          <figure>
+            <img src="img/scene_couple_walk.png" alt="Caminata de pareja entre luces urbanas">
+            <figcaption>Caminata soñada</figcaption>
+          </figure>
+          <figure>
+            <img src="img/scene_couple_night.png" alt="Cita nocturna entre luces de ciudad">
+            <figcaption>Noche en la ciudad</figcaption>
+          </figure>
+          <figure>
+            <img src="img/scene_couple_hug.png" alt="Abrazo cálido entre Fedra y Ángel">
+            <figcaption>Abrazo sincero</figcaption>
+          </figure>
+          <figure>
+            <img src="img/scene_final.png" alt="Momento final bajo la lluvia">
+            <figcaption>Final bajo la lluvia</figcaption>
+          </figure>
+          <figure>
+            <img src="img/cover_poster.png" alt="Ilustración de portada romántica">
+            <figcaption>Portada de la campaña</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="screen-soundtrack" class="screen">
+        <div class="screen-header">
+          <h2>Banda sonora &amp; prompts</h2>
+          <p>Lista de ideas para que Suno genere nuestra música oficial, y prompts para seguir soñando con nuevas escenas ilustradas.</p>
+        </div>
+        <div class="soundtrack-grid">
+          <article class="panel-card">
+            <span>Menú principal</span>
+            <h3>Dreamy lo-fi bloom</h3>
+            <p class="prompt-note">“Dreamy lo-fi intro, soft vinyl crackle, warm synth pads, glistening chimes, gentle female vocal humming, 82 bpm, pastel romance visual novel menu, uplifting yet calm.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Cita de día</span>
+            <h3>Romantic city pop</h3>
+            <p class="prompt-note">“Romantic city pop groove, clean electric guitar riffs, pastel synths, rain ambience outside café, chill bop beat, duet vocal ad-libs, 92 bpm.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Momento romántico</span>
+            <h3>Intimate strings</h3>
+            <p class="prompt-note">“Intimate strings and piano, breathing crescendos, whispered pads, heartbeat percussion, late-night skyline, emotional climax.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Momento triste</span>
+            <h3>Rainy neon</h3>
+            <p class="prompt-note">“Rain-soaked neon alley, sparse piano motif, distant thunder rumbles, slow trip-hop beat, melancholic female vocalise, 70 bpm.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Final amoroso</span>
+            <h3>Starlight confession</h3>
+            <p class="prompt-note">“Starlit confession ballad, ascending melody, layered harmonies, gentle percussion, hopeful modulation, glittering bells.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Final picante</span>
+            <h3>Sultry future R&amp;B</h3>
+            <p class="prompt-note">“Sultry future R&B, deep sub bass, finger snaps, sensual vocoder ad-libs, smoky apartment ambience, 96 bpm, slow-burn climax.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Prompts visuales</span>
+            <h3>Menú ilustrado</h3>
+            <p class="prompt-note">“Romantic visual novel cover art, pastel city skyline at dusk, couple silhouettes holding hands, soft neon bloom, cinematic manhwa style.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Prompts visuales</span>
+            <h3>Cita en cafetería</h3>
+            <p class="prompt-note">“Cozy café interior, rain on window, Latina woman blushing, partner offering coffee, warm lighting, painterly webtoon aesthetic.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Prompts visuales</span>
+            <h3>Paseo nocturno</h3>
+            <p class="prompt-note">“Couple walking under city lights, glowing umbrellas, reflections on wet pavement, dreamy bokeh, romantic Korean manhwa panel.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Prompts visuales</span>
+            <h3>Confesión bajo la lluvia</h3>
+            <p class="prompt-note">“Night rooftop, rain falling, lovers inches apart, dramatic lighting, sparkling city background, emotional climax frame.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Prompts visuales</span>
+            <h3>Abrazo íntimo</h3>
+            <p class="prompt-note">“Close-up embrace, gentle smiles, pastel sparkles, soft rim light, romantic graphic novel panel, focus on emotion.”</p>
+          </article>
+          <article class="panel-card">
+            <span>Prompts visuales</span>
+            <h3>Final picante</h3>
+            <p class="prompt-note">“Luxurious apartment interior, low warm lighting, elegant couple leaning close on sofa, tasteful sensual atmosphere, webtoon style.”</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="js/scenes.js"></script>
+  <script defer src="js/game.js"></script>
+  <!-- Inline fallback (legacy) will be removed by external scripts -->
+  <script type="text/plain">
+    const screenButtons = document.querySelectorAll('button[data-screen], a[data-screen]');
+    const screens = document.querySelectorAll(".screen");
+    const viewport = document.querySelector(".viewport");
+    const hudButtons = document.querySelectorAll(".hud-btn");
+
+    function openScreen(target) {
+      screens.forEach((screen) => {
+        screen.classList.toggle("active", screen.id === `screen-${target}`);
+      });
+
+      viewport.dataset.screen = target;
+
+      hudButtons.forEach((btn) => {
+        const isActive = btn.dataset.screen === target;
+        btn.classList.toggle("active", isActive);
+        if (isActive) {
+          btn.setAttribute("aria-current", "page");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+      });
+
+      if (target === "campaign") {
+        if (isEnding) {
+          restartStory();
+        } else {
+          nextBtn.textContent = isEnding ? "Volver a jugar" : "Continuar ▸";
+          skipBtn.textContent = skipMode === "share" ? "Compartir" : "Saltar final";
+        }
+      }
+    }
+
+    screenButtons.forEach((btn) => {
+      const target = btn.dataset.screen;
+      if (!target) return;
+      btn.addEventListener("click", () => openScreen(target));
+    });
+
+    const storyBg = document.getElementById("storyBg");
+    const portraitLeft = document.getElementById("portraitLeft");
+    const portraitRight = document.getElementById("portraitRight");
+    const dialogueCard = document.getElementById("dialogueCard");
+    const speakerEl = document.getElementById("speaker");
+    const bubbleEl = document.getElementById("bubble");
+    const affectionEl = document.getElementById("affectionValue");
+    const avatarImg = document.getElementById("avatarImg");
+    const choicesEl = document.getElementById("choices");
+    const nextBtn = document.getElementById("nextBtn");
+    const skipBtn = document.getElementById("skipBtn");
+
+    const storyScenes = [
+      {
+        id: "intro",
+        background: "img/scene_couple_cafe.png",
+        portraitMode: false,
+        lines: [
+          { who: "Narrador", text: "Una tarde templada en la ciudad. El aroma de café y lluvia afuera." },
+          { who: "Ángel", text: "(Te acerco una taza) Fedra... estuve pensando en ti todo el día." },
+          { who: "Fedra", text: "¿En serio? ¿Qué se escondía en esa cabeza tuya?" }
+        ]
+      },
+      {
+        id: "cafe_chat",
+        background: "img/scene_couple_cafe.png",
+        portraitMode: false,
+        lines: [
+          { who: "Ángel", text: "Quería invitarte a algo especial. ¿Te animas a una sorpresa esta noche?" },
+          { who: "Fedra", text: "¿Sorpresa? Me intrigas..." }
+        ],
+        choices: [
+          {
+            text: "Claro, me encanta la idea 💖",
+            effect: 2,
+            result: [
+              { who: "Fedra", text: "¡Sí! Confío en tu magia. ¿Cuándo salimos?" },
+              { who: "Narrador", text: "Su entusiasmo ilumina la cafetería." }
+            ]
+          },
+          {
+            text: "Te prometo que te va a gustar",
+            effect: 1,
+            result: [
+              { who: "Fedra", text: "Está bien... pero espero detalles." },
+              { who: "Ángel", text: "Te los cuento camino a casa." }
+            ]
+          },
+          {
+            text: "Mmm, quizá mejor otro día",
+            effect: -1,
+            result: [
+              { who: "Fedra", text: "Oh... me dejas con curiosidad. Está bien." },
+              { who: "Narrador", text: "Quizá necesitas recuperar el ritmo." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "night_walk",
+        background: "img/scene_couple_walk.png",
+        portraitMode: false,
+        lines: [
+          { who: "Narrador", text: "Caminaron entre luces cálidas, sintiendo cómo la ciudad respiraba con ellos." },
+          { who: "Fedra", text: "No puedo creer que sugirieras esto. Está precioso." }
+        ],
+        choices: [
+          {
+            text: "Quiero que cada noche se sienta así",
+            effect: 2,
+            result: [
+              { who: "Fedra", text: "(Se acerca) Eso suena a promesa." },
+              { who: "Ángel", text: "La clase de promesa que me encanta cumplir." }
+            ]
+          },
+          {
+            text: "Solo me importa verte sonreír",
+            effect: 3,
+            result: [
+              { who: "Fedra", text: "(Ríe) Entonces mírame bien, porque no pienso parar." },
+              { who: "Narrador", text: "La noche se vuelve más luminosa." }
+            ]
+          },
+          {
+            text: "Vamos despacio, que la magia dure",
+            effect: 0,
+            result: [
+              { who: "Fedra", text: "Me gusta cómo lo dices. Paso a paso." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "confession",
+        background: "img/scene_couple_night.png",
+        portraitMode: false,
+        lines: [
+          { who: "Narrador", text: "Más tarde, la ciudad parecía suspenderse en silencio." },
+          { who: "Ángel", text: "Hay algo que quiero confesarte... y necesito que lo escuches con el corazón." }
+        ],
+        choices: [
+          {
+            text: "Le susurras cuánto la amas",
+            effect: 3,
+            result: [
+              { who: "Fedra", text: "(Se sonroja) Dilo de nuevo... quiero guardarlo para siempre." },
+              { who: "Narrador", text: "El mundo se permite detenerse un instante." }
+            ]
+          },
+          {
+            text: "Le propones una aventura juntos",
+            effect: 2,
+            result: [
+              { who: "Fedra", text: "¿Nos fugamos del mapa? Estoy dentro." }
+            ]
+          },
+          {
+            text: "Prefieres abrazarla fuerte",
+            effect: 1,
+            result: [
+              { who: "Fedra", text: "No hace falta que digas más. Ya lo siento aquí." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "final_panel",
+        background: "img/scene_final.png",
+        portraitMode: false,
+        lines: [
+          { who: "Narrador", text: "Y así, entre risas y miradas, la noche se volvió recuerdo." }
+        ],
+        after: showEnding
+      }
+    ];
+
+    let affection = 0;
+    let sceneIndex = 0;
+    let lineIndex = 0;
+    let resultPlayback = null;
+    let isEnding = false;
+    let skipMode = "skip";
+
+    function setBackground(image) {
+      storyBg.style.backgroundImage = image ? `url("${image}")` : "none";
+    }
+
+    function setPortrait(imgEl, src) {
+      if (!src) {
+        imgEl.parentElement.style.display = "none";
+        imgEl.src = "";
+      } else {
+        imgEl.parentElement.style.display = "flex";
+        if (imgEl.getAttribute("src") !== src) {
+          imgEl.src = src;
+        }
+      }
+    }
+
+    function renderScene(index) {
+      const scene = storyScenes[index];
+      if (!scene) return;
+
+      sceneIndex = index;
+      lineIndex = 0;
+      resultPlayback = null;
+      isEnding = false;
+      skipMode = "skip";
+
+      setBackground(scene.background);
+
+      if (scene.portraitMode) {
+        setPortrait(portraitLeft, scene.left || "img/angel_neutral.png");
+        setPortrait(portraitRight, scene.right || "img/fedra_smile.png");
+      } else {
+        setPortrait(portraitLeft, null);
+        setPortrait(portraitRight, null);
+      }
+
+      if (scene.portraitMode) {
+        dialogueCard.classList.remove("panel");
+      } else {
+        dialogueCard.classList.add("panel");
+      }
+
+      updateDialogue(scene.lines[0]);
+      choicesEl.innerHTML = "";
+      nextBtn.disabled = false;
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = "Continuar ▸";
+      skipBtn.textContent = "Saltar final";
+      affectionEl.textContent = affection;
+    }
+
+    function updateDialogue(line) {
+      if (!line) return;
+      speakerEl.textContent = line.who || "";
+      bubbleEl.textContent = line.text || "";
+
+      const scene = storyScenes[sceneIndex];
+      if (!scene || !scene.portraitMode) {
+        portraitLeft.classList.add("dim");
+        portraitRight.classList.add("dim");
+        // actualizar pequeño avatar para identificar hablante sin retratos completos
+        const who = (line.who || "").toLowerCase();
+        if (who.includes("ángel")) {
+          avatarImg.src = "img/angel_smile.png";
+          avatarImg.style.display = "block";
+        } else if (who.includes("fedra")) {
+          avatarImg.src = "img/fedra_smile.png";
+          avatarImg.style.display = "block";
+        } else {
+          avatarImg.style.display = "none";
+        }
+        return;
+      }
+
+      if (line.who && line.who.toLowerCase().includes("ángel")) {
+        portraitLeft.classList.remove("dim");
+        portraitRight.classList.add("dim");
+      } else if (line.who && line.who.toLowerCase().includes("fedra")) {
+        portraitRight.classList.remove("dim");
+        portraitLeft.classList.add("dim");
+      } else {
+        portraitLeft.classList.add("dim");
+        portraitRight.classList.add("dim");
+      }
+    }
+
+    function advanceLine() {
+      const scene = storyScenes[sceneIndex];
+      if (!scene) return;
+
+      if (resultPlayback) {
+        const { lines, position } = resultPlayback;
+        const nextPosition = position + 1;
+        if (nextPosition < lines.length) {
+          resultPlayback.position = nextPosition;
+          updateDialogue(lines[nextPosition]);
+        } else {
+          resultPlayback = null;
+          goToScene(sceneIndex + 1);
+        }
+        return;
+      }
+
+      if (lineIndex < scene.lines.length - 1) {
+        lineIndex += 1;
+        updateDialogue(scene.lines[lineIndex]);
+        return;
+      }
+
+      if (scene.choices && scene.choices.length) {
+        showChoices(scene.choices);
+      } else if (typeof scene.after === "function") {
+        scene.after();
+      } else {
+        goToScene(sceneIndex + 1);
+      }
+    }
+
+    function showChoices(options) {
+      choicesEl.innerHTML = "";
+      nextBtn.style.display = "none";
+
+      options.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice";
+        btn.textContent = choice.text;
+        btn.addEventListener("click", () => {
+          if (typeof choice.effect === "number") {
+            affection += choice.effect;
+          }
+          affectionEl.textContent = affection;
+          choicesEl.innerHTML = "";
+          if (choice.result && choice.result.length) {
+            resultPlayback = { lines: choice.result, position: 0 };
+            updateDialogue(choice.result[0]);
+            nextBtn.style.display = "inline-flex";
+          } else {
+            nextBtn.style.display = "inline-flex";
+            goToScene(sceneIndex + 1);
+          }
+        });
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function goToScene(nextIndex) {
+      if (nextIndex >= storyScenes.length) {
+        showEnding();
+      } else {
+        renderScene(nextIndex);
+      }
+    }
+
+    function showEnding() {
+      isEnding = true;
+      skipMode = "share";
+      setBackground("img/scene_final.png");
+      // no usar retratos con fondo; mantener solo panel y fondo final
+      setPortrait(portraitLeft, null);
+      setPortrait(portraitRight, null);
+      dialogueCard.classList.add("panel");
+      choicesEl.innerHTML = "";
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = "Volver a jugar";
+      skipBtn.textContent = "Compartir";
+
+      let title = "Final cálido";
+      let text = "La noche quedó con promesas suaves y sonrisas cómplices.";
+
+      if (affection >= 9) {
+        title = "Final picante";
+        text = "Entre susurros y miradas intensas, pactaron un siguiente capítulo mucho más atrevido.";
+      } else if (affection >= 6) {
+        title = "Final perfecto";
+        text = "Bajo las luces y el sonido de la lluvia, supimos que no había otro lugar en el que quisiéramos estar.";
+      } else if (affection <= 0) {
+        title = "Final tímido";
+        text = "Tal vez necesitamos más aventuras juntos, pero lo importante es seguir aprendiendo a querernos.";
+      }
+
+      speakerEl.textContent = title;
+      bubbleEl.textContent = text;
+    }
+
+    function shareStory() {
+      alert("Comparte esta demo exportando la carpeta del proyecto o integrándola en tu portafolio web. 💌");
+    }
+
+    function restartStory() {
+      affection = 0;
+      affectionEl.textContent = affection;
+      isEnding = false;
+      skipMode = "skip";
+      nextBtn.textContent = "Continuar ▸";
+      skipBtn.textContent = "Saltar final";
+      renderScene(0);
+    }
+
+    function handleNextClick() {
+      if (isEnding) {
+        restartStory();
+      } else {
+        advanceLine();
+      }
+    }
+
+    function handleSkipClick() {
+      if (skipMode === "share") {
+        shareStory();
+      } else {
+        showEnding();
+      }
+    }
+
+    nextBtn.addEventListener("click", handleNextClick);
+    skipBtn.addEventListener("click", handleSkipClick);
+
+    renderScene(0);
+  </script>
+</body>
+</html>
+
